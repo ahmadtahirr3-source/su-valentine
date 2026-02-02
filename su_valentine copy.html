@@ -1,0 +1,300 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>For Su 💌</title>
+
+  <style>
+    body {
+      background: white;
+      font-family: "Helvetica Neue", sans-serif;
+      text-align: center;
+      padding-top: 60px;
+      color: black;
+      overflow: hidden;
+    }
+
+    h1 {
+      font-size: 2.7rem;
+      font-weight: 600;
+    }
+
+    h2 {
+      font-size: 1.8rem;
+      margin-top: 15px;
+    }
+
+    p {
+      font-size: 1.1rem;
+      margin-top: 10px;
+    }
+
+    .card {
+      background: #fafafa;
+      width: 480px;
+      margin: auto;
+      padding: 35px;
+      border-radius: 22px;
+      box-shadow: 0px 8px 25px rgba(0,0,0,0.08);
+      position: relative;
+      z-index: 2;
+    }
+
+    button {
+      font-size: 1.15rem;
+      padding: 12px 28px;
+      margin: 15px;
+      border: none;
+      border-radius: 14px;
+      cursor: pointer;
+      transition: 0.2s;
+    }
+
+    #nextBtn {
+      background: black;
+      color: white;
+    }
+
+    #yes {
+      background: black;
+      color: white;
+    }
+
+    #no {
+      background: #eaeaea;
+      color: black;
+      position: absolute;
+    }
+
+    input {
+      padding: 12px;
+      width: 85%;
+      border-radius: 12px;
+      border: 1px solid #ccc;
+      margin-top: 15px;
+      font-size: 1rem;
+      text-align: center;
+    }
+
+    #quizResult {
+      margin-top: 15px;
+      font-weight: bold;
+    }
+
+    #hint {
+      font-style: italic;
+      font-size: 0.95rem;
+      margin-top: 10px;
+      color: #444;
+    }
+
+    #noMessage {
+      margin-top: 20px;
+      font-style: italic;
+    }
+
+    /* Confetti pieces */
+    .confetti {
+      position: absolute;
+      width: 10px;
+      height: 10px;
+      top: -20px;
+      animation: fall 3s linear infinite;
+    }
+
+    @keyframes fall {
+      0% { transform: translateY(0); }
+      100% { transform: translateY(800px); }
+    }
+  </style>
+</head>
+
+<body>
+
+  <!-- QUIZ SECTION -->
+  <div class="card" id="quizCard">
+    <h1>Hi Su 💌</h1>
+    <p>Before you unlock the real question...</p>
+
+    <h2>Quiz Time😈</h2>
+    <p id="hint">Hint: This quiz is only for ENGENES</p>
+
+    <p id="questionText"></p>
+
+    <div id="choices"></div>
+
+    <input type="text" id="answer" placeholder="Type your answer...">
+
+    <br>
+    <button id="nextBtn" onclick="nextQuestion()">Next ➝</button>
+
+    <p id="quizResult"></p>
+  </div>
+
+  <!-- VALENTINE QUESTION SECTION -->
+  <div class="card" id="valentineCard" style="display:none;">
+    <h1>Su...</h1>
+    <p>Well done my love I am so proud of you!!!!</p>
+
+    <h2>Will you be my Valentine?</h2>
+
+    <button id="yes" onclick="yesClicked()">YES 😍</button>
+    <button id="no" onmouseover="moveButton()">NO 🙄</button>
+
+    <p id="noMessage"></p>
+  </div>
+
+  <script>
+    let currentQ = 0;
+
+    let questions = [
+      {
+        text: "Question 1: Who is the best in the group?",
+        answers: ["ot5", "heeseung"],
+        type: "text"
+      },
+      {
+        text: "Okay all jokes aside who is really the best vampire?",
+        answers: ["art"],
+        type: "choices"
+      },
+      {
+        text: "Question 2: Which member has a dog named Layla?",
+        answers: ["jake"],
+        type: "text"
+      },
+      {
+        text: "Question 3: What song is this lyric from: \"I love that vibe, when you call my name\"",
+        answers: ["polaroid love", "polariod love"],
+        type: "text"
+      }
+    ];
+
+    loadQuestion();
+
+    function loadQuestion() {
+      document.getElementById("questionText").innerHTML = questions[currentQ].text;
+
+      let choiceDiv = document.getElementById("choices");
+      choiceDiv.innerHTML = "";
+
+      if (questions[currentQ].type === "choices") {
+        document.getElementById("answer").style.display = "none";
+
+        ["Art", "Art", "Art"].forEach(choice => {
+          let btn = document.createElement("button");
+          btn.innerHTML = choice;
+          btn.style.background = "#eaeaea";
+
+          btn.onclick = function () {
+            document.getElementById("quizResult").innerHTML =
+              "Correct 😭 Obviously it's Art.";
+            currentQ++;
+            setTimeout(loadQuestion, 800);
+          };
+
+          choiceDiv.appendChild(btn);
+        });
+
+      } else {
+        document.getElementById("answer").style.display = "inline-block";
+      }
+    }
+
+    function nextQuestion() {
+      if (questions[currentQ].type === "choices") return;
+
+      let userAns = document.getElementById("answer").value.toLowerCase().trim();
+
+      if (questions[currentQ].answers.includes(userAns)) {
+        currentQ++;
+
+        if (currentQ === questions.length) {
+          document.getElementById("quizCard").style.display = "none";
+          document.getElementById("valentineCard").style.display = "block";
+          return;
+        }
+
+        document.getElementById("quizResult").innerHTML = "Correct 😌 Next one...";
+        document.getElementById("answer").value = "";
+        loadQuestion();
+
+      } else {
+        document.getElementById("quizResult").innerHTML =
+          "Wrong 😭 Su… only a real ENGENE can pass!";
+      }
+    }
+
+    function yesClicked() {
+      launchConfetti();
+
+      document.body.innerHTML = `
+        <h1>YAYYYYY SUUU 😭❤️</h1>
+
+        <p>Art is now the luckiest man alive.</p>
+        <p>More to come on Valentine’s Day 💘</p>
+
+        <h2>Su + Art 💖</h2>
+
+        <p style="margin-top:30px; font-size:1.1rem;">
+          Here’s a little song for you 🎶
+        </p>
+
+        <!-- FIXED YouTube Player (No Autoplay) -->
+        <iframe width="320" height="180"
+          src="https://www.youtube.com/embed/zlJ3Z8H4WAw"
+          frameborder="0"
+          allow="encrypted-media"
+          allowfullscreen
+          style="border-radius:15px; margin-top:15px;">
+        </iframe>
+
+        <p style="margin-top:20px; font-style:italic;">
+          (Press play 😌)
+        </p>
+      `;
+    }
+
+    function launchConfetti() {
+      for (let i = 0; i < 80; i++) {
+        let confetti = document.createElement("div");
+        confetti.classList.add("confetti");
+
+        confetti.style.left = Math.random() * window.innerWidth + "px";
+        confetti.style.backgroundColor =
+          "hsl(" + Math.random() * 360 + ", 100%, 70%)";
+
+        confetti.style.animationDuration = (Math.random() * 2 + 2) + "s";
+
+        document.body.appendChild(confetti);
+
+        setTimeout(() => confetti.remove(), 4000);
+      }
+    }
+
+    let funnyMessages = [
+      "Su… don’t even try 😭",
+      "NO button is just decoration 💀",
+      "Only YES exists here 😌",
+      "ENGENE rules say you must click YES 😈",
+      "Su please don’t break my heart 💔",
+      "Nice attempt… but nope 😂"
+    ];
+
+    function moveButton() {
+      let x = Math.random() * (window.innerWidth - 160);
+      let y = Math.random() * (window.innerHeight - 120);
+
+      let noBtn = document.getElementById("no");
+      noBtn.style.left = x + "px";
+      noBtn.style.top = y + "px";
+
+      let msg =
+        funnyMessages[Math.floor(Math.random() * funnyMessages.length)];
+
+      document.getElementById("noMessage").innerHTML = msg;
+    }
+  </script>
+
+</body>
+</html>
